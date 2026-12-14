@@ -6,7 +6,6 @@ const firebaseConfig = {
     storageBucket: "banglar-krishok-5a212.firebasestorage.app",
     messagingSenderId: "515567638382",
     appId: "1:515567638382:web:9cb4010975c1a4b8cdd37f",
-    measurementId: "G-NM4Z9VBQKC"
   };
 
 let db = null;
