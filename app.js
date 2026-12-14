@@ -1,13 +1,13 @@
 // ==================== ১. FIREBASE CONFIGURATION ====================
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-};
+    apiKey: "AIzaSyBCEHw6x5M_pEvysuBMQJTwNmLRmzIkri0",
+    authDomain: "banglar-krishok-5a212.firebaseapp.com",
+    projectId: "banglar-krishok-5a212",
+    storageBucket: "banglar-krishok-5a212.firebasestorage.app",
+    messagingSenderId: "515567638382",
+    appId: "1:515567638382:web:9cb4010975c1a4b8cdd37f",
+    measurementId: "G-NM4Z9VBQKC"
+  };
 
 let db = null;
 try {
