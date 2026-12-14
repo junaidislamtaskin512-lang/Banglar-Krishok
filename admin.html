@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলার কৃষক - রঙিন স্মার্ট অ্যাডমিন প্যানেল</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #064e3b 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .neon-card {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+        .admin-tab.active {
+            background: linear-gradient(90deg, #16a34a, #059669, #0d9488);
+            color: white;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+
+    <!-- ==================== অ্যাডমিন লগইন স্ক্রিন ==================== -->
+    <div id="login-box" class="min-h-[85vh] flex items-center justify-center">
+        <div class="neon-card p-8 rounded-3xl max-w-md w-full shadow-2xl border-2 border-emerald-400/50">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-300 flex items-center justify-center text-4xl shadow-lg">
+                    🎛️
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-emerald-300 via-lime-200 to-amber-300 bg-clip-text text-transparent mt-3">
+                    বাংলার কৃষক কন্ট্রোল রুম
+                </h1>
+                <p class="text-slate-300 text-sm mt-1">অ্যাড, নোটিশ ও ছবি নিয়ন্ত্রণ প্যানেল</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-emerald-300 mb-1">অ্যাডমিন পাসওয়ার্ড দিন:</label>
+                    <input type="password" id="admin-pass" placeholder="পাসওয়ার্ড লিখুন..." class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-600 text-white focus:border-emerald-400 focus:outline-none">
+                </div>
+                <button onclick="adminLogin()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold rounded-xl text-lg shadow-lg transition transform active:scale-95">
+                    🔓 ড্যাশবোর্ডে প্রবেশ করুন
+                </button>
+                <p class="text-xs text-slate-400 text-center">ডিফল্ট পাসওয়ার্ড: <code class="text-amber-300">krishok2026</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== মূল রঙিন অ্যাডমিন ড্যাশবোর্ড ==================== -->
+    <div id="admin-dashboard" class="hidden max-w-6xl mx-auto space-y-6">
+
+        <!-- টপ বার -->
+        <header class="neon-card p-5 rounded-3xl flex flex-wrap items-center justify-between gap-4 border-2 border-emerald-400/40">
+            <div class="flex items-center gap-3">
+                <span class="text-4xl bg-gradient-to-tr from-green-500 to-amber-400 p-2.5 rounded-2xl text-slate-950">🌾</span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-emerald-300 via-amber-200 to-pink-300 bg-clip-text text-transparent">
+                        বাংলার কৃষক — সুপার অ্যাডমিন প্যানেল
+                    </h1>
+                    <p class="text-xs md:text-sm text-slate-300">এখান থেকে যা যোগ করবেন বা বদলাবেন, সাথে সাথে মূল ওয়েবসাইটে লাইভ আপডেট হবে</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span id="live-sync-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1.5 rounded-full text-xs font-bold">
+                    ● লাইভ কানেক্টেড
+                </span>
+                <a href="index.html" target="_blank" class="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-sm shadow hover:brightness-105 transition">
+                    মূল ওয়েবসাইট দেখুন ↗
+                </a>
+            </div>
+        </header>
+
+        <!-- সেকশন ট্যাবসমূহ -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button onclick="switchAdminTab('popup', this)" class="admin-tab active p-3.5 rounded-2xl bg-slate-800/90 border border-slate-600 font-bold text-sm md:text-base transition flex items-center justify-center gap-2">
+                <span>📢</span> ওয়েলকাম ও পপআপ অ্যাড
+            </button>
+            <button onclick="switchAdminTab('ads', this)" class="admin-tab p-3.5 rounded-2xl bg-slate-800/90 border border-slate-600 font-bold text-sm md:text-base transition flex items-center justify-center gap-2">
+                <span>💰</span> অনেকগুলো অ্যাড ম্যানেজার
+            </button>
+            <button onclick="switchAdminTab('notices', this)" class="admin-tab p-3.5 rounded-2xl bg-slate-800/90 border border-slate-600 font-bold text-sm md:text-base transition flex items-center justify-center gap-2">
+                <span>📝</span> নোটিশ বোর্ড
+            </button>
+            <button onclick="switchAdminTab('photos', this)" class="admin-tab p-3.5 rounded-2xl bg-slate-800/90 border border-slate-600 font-bold text-sm md:text-base transition flex items-center justify-center gap-2">
+                <span>🖼️</span> ছবি ও গ্যালারি
+            </button>
+        </div>
+
+        <!-- ==================== ১. ওয়েলকাম পপআপ ও প্রথম ক্লিক Adsterra ==================== -->
+        <section id="tab-popup" class="neon-card p-6 rounded-3xl space-y-4 border-l-8 border-l-emerald-400">
+            <h2 class="text-xl md:text-2xl font-bold text-emerald-300">📢 ওয়েলকাম পপআপ ও স্পন্সর অ্যাড সেটিংস</h2>
+
+            <div class="flex items-center justify-between bg-slate-900 p-4 rounded-2xl border border-slate-700">
+                <div>
+                    <h3 class="font-bold text-base text-white">ওয়েলকাম পপআপ নোটিশ চালু রাখুন</h3>
+                    <p class="text-xs text-slate-400">নতুন ভিজিটর ঢুকলেই ভাসমান নোটিশ পপআপ দেখাবে</p>
+                </div>
+                <input type="checkbox" id="popup-enabled" checked class="w-6 h-6 accent-emerald-400">
+            </div>
+
+            <div>
+                <label class="block font-bold text-sm text-emerald-200 mb-1">পপআপ শিরোনাম:</label>
+                <input type="text" id="edit-popup-title" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-600 text-white" value="বাংলার কৃষক ওয়েবসাইটে আপনাকে স্বাগতম!">
+            </div>
+
+            <div>
+                <label class="block font-bold text-sm text-emerald-200 mb-1">পপআপ নোটিশ বার্তা:</label>
+                <textarea id="edit-popup-msg" rows="3" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-600 text-white">আমাদের এই ডিজিটাল কৃষি প্ল্যাটফর্মে আপনি আবহাওয়া, ফসল, ফল, ফুল ও পশুপাখি পালনের সঠিক তথ্য পাবেন। নিচের বাটনে চাপ দিয়ে এগিয়ে যান।</textarea>
+            </div>
+
+            <div class="bg-amber-500/10 border border-amber-400/50 p-4 rounded-2xl">
+                <label class="block font-bold text-sm text-amber-300 mb-1">💰 Adsterra ডাইরেক্ট লিংক (পপআপের "ঠিক আছে, বুঝেছি" বাটনে চাপ দিলে খুলবে):</label>
+                <input type="url" id="edit-ad-link" placeholder="https://www.highperformanceformat.com/..." class="w-full p-3 rounded-xl bg-slate-900 border border-amber-400 text-amber-200">
+            </div>
+
+            <div>
+                <label class="block font-bold text-sm text-emerald-200 mb-1">উপরের চলমান নোটিশ বার (Marquee):</label>
+                <input type="text" id="edit-ticker" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-600 text-white" value="🌾 স্বাগতম বাংলার কৃষক পোর্টালে! নিজের বিভাগ, জেলা, উপজেলা, ইউনিয়ন ও গ্রাম সিলেক্ট করে সঠিক তথ্য জানুন।">
+            </div>
+
+            <button onclick="savePopupSettings()" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold rounded-2xl text-lg shadow-lg transition">
+                💾 ওয়েলকাম ও পপআপ সেটিংস সেভ করুন
+            </button>
+        </section>
+
+        <!-- ==================== ২. অনেকগুলো অ্যাড ম্যানেজার ==================== -->
+        <section id="tab-ads" class="hidden neon-card p-6 rounded-3xl space-y-5 border-l-8 border-l-amber-400">
+            <h2 class="text-xl md:text-2xl font-bold text-amber-300">💰 একাধিক অ্যাড / স্পন্সর কার্ড যুক্ত করুন (যত ইচ্ছা)</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-700">
+                <input type="text" id="new-ad-title" placeholder="অ্যাডের শিরোনাম (যেমন: সেরা বীজ ও সার অফার)" class="p-3 rounded-xl bg-slate-800 border border-slate-600 text-white">
+                <input type="url" id="new-ad-img" placeholder="অ্যাডের ছবির লিংক (ঐচ্ছিক, https://...)" class="p-3 rounded-xl bg-slate-800 border border-slate-600 text-white">
+                <input type="url" id="new-ad-url" placeholder="Adsterra / স্পন্সর লিংক (https://...)" class="p-3 rounded-xl bg-slate-800 border border-amber-400 text-amber-200">
+                <button onclick="addCustomAd()" class="md:col-span-3 py-3 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold rounded-xl text-base shadow hover:brightness-105 transition">
+                    ➕ নতুন অ্যাড যুক্ত করুন
+                </button>
+            </div>
+
+            <div id="ads-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== ৩. নোটিশ বোর্ড ম্যানেজার ==================== -->
+        <section id="tab-notices" class="hidden neon-card p-6 rounded-3xl space-y-5 border-l-8 border-l-sky-400">
+            <h2 class="text-xl md:text-2xl font-bold text-sky-300">📝 বিশেষ নোটিশ ও সতর্কবার্তা বোর্ড</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-700">
+                <input type="text" id="new-notice-title" placeholder="নোটিশের শিরোনাম (যেমন: আবহাওয়া সতর্কতা)" class="p-3 rounded-xl bg-slate-800 border border-slate-600 text-white">
+                <select id="new-notice-tag" class="p-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold">
+                    <option value="জরুরি">🚨 জরুরি নোটিশ</option>
+                    <option value="পরামর্শ">🌱 কৃষি পরামর্শ</option>
+                    <option value="সরকারি">🏛️ সরকারি তথ্য</option>
+                </select>
+                <textarea id="new-notice-body" rows="2" placeholder="বিস্তারিত নোটিশ লিখুন..." class="md:col-span-2 p-3 rounded-xl bg-slate-800 border border-slate-600 text-white"></textarea>
+                <button onclick="addCustomNotice()" class="md:col-span-2 py-3 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-extrabold rounded-xl text-base shadow hover:brightness-105 transition">
+                    ➕ নতুন নোটিশ প্রকাশ করুন
+                </button>
+            </div>
+
+            <div id="notices-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== ৪. ছবি ও গ্যালারি ম্যানেজার ==================== -->
+        <section id="tab-photos" class="hidden neon-card p-6 rounded-3xl space-y-5 border-l-8 border-l-pink-400">
+            <h2 class="text-xl md:text-2xl font-bold text-pink-300">🖼️ বিভিন্ন ছবি ও কৃষি গ্যালারি যুক্ত করুন</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-900/90 p-4 rounded-2xl border border-slate-700">
+                <input type="url" id="new-photo-url" placeholder="ছবির ডাইরেক্ট লিংক (https://...jpg/png)" class="p-3 rounded-xl bg-slate-800 border border-pink-400 text-white">
+                <input type="text" id="new-photo-caption" placeholder="ছবির বিবরণ বা ক্যাপশন (যেমন: সুস্থ ধানের ক্ষেত)" class="p-3 rounded-xl bg-slate-800 border border-slate-600 text-white">
+                <button onclick="addCustomPhoto()" class="md:col-span-2 py-3 bg-gradient-to-r from-pink-400 to-rose-500 text-slate-950 font-extrabold rounded-xl text-base shadow hover:brightness-105 transition">
+                    ➕ ছবি ওয়েবসাইটে যুক্ত করুন
+                </button>
+            </div>
+
+            <div id="photos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-500 text-slate-950 font-extrabold px-5 py-3 rounded-2xl shadow-2xl">
+            ✅ সফলভাবে লাইভ আপডেট হয়েছে!
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script>
+        // ⚠️ app.js ফাইলের সাথে মিল রেখে একই Firebase Config নিচে বসাবে:
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        let db = null;
+        if (!firebase.apps.length && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+        }
+
+        function showToast(msg = "✅ সফলভাবে লাইভ আপডেট হয়েছে!") {
+            const toast = document.getElementById('admin-toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function adminLogin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === "krishok2026") {
+                document.getElementById('login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                loadAllAdminData();
+            } else {
+                alert("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+            }
+        }
+
+        function switchAdminTab(tabId, btnEl) {
+            ['popup', 'ads', 'notices', 'photos'].forEach(id => {
+                document.getElementById('tab-' + id).classList.add('hidden');
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+
+        function loadAllAdminData() {
+            if (!db) {
+                showToast("⚠️ Firebase Config বসালে লাইভ ডাটা সেভ হবে");
+                return;
+            }
+
+            db.ref('siteSettings').once('value').then(snap => {
+                const d = snap.val();
+                if (d) {
+                    document.getElementById('popup-enabled').checked = d.popupEnabled !== false;
+                    if (d.popupTitle) document.getElementById('edit-popup-title').value = d.popupTitle;
+                    if (d.popupMsg) document.getElementById('edit-popup-msg').value = d.popupMsg;
+                    if (d.adLink) document.getElementById('edit-ad-link').value = d.adLink;
+                    if (d.tickerText) document.getElementById('edit-ticker').value = d.tickerText;
+                }
+            });
+
+            db.ref('customAds').on('value', snap => {
+                const listEl = document.getElementById('ads-list');
+                const val = snap.val() || {};
+                const entries = Object.entries(val);
+                if (!entries.length) {
+                    listEl.innerHTML = `<p class="text-slate-400 text-sm col-span-full">এখনো কোনো আলাদা অ্যাড যুক্ত করা হয়নি।</p>`;
+                    return;
+                }
+                listEl.innerHTML = entries.map(([key, item]) => `
+                    <div class="bg-slate-900 p-4 rounded-2xl border border-amber-400/40 flex flex-col justify-between gap-3">
+                        <div>
+                            ${item.img ? `<img src="${item.img}" alt="${item.title}" class="w-full h-32 object-cover rounded-xl mb-2">` : ''}
+                            <h4 class="font-bold text-amber-300 text-base">${item.title}</h4>
+                            <p class="text-xs text-slate-400 break-all mt-1">${item.url}</p>
+                        </div>
+                        <button onclick="deleteItem('customAds', '${key}')" class="py-1.5 bg-red-500/20 hover:bg-red-500/40 text-red-300 border border-red-400/40 rounded-xl text-xs font-bold">
+                            🗑️ মুছে ফেলুন
+                        </button>
+                    </div>
+                `).join('');
+            });
+
+            db.ref('customNotices').on('value', snap => {
+                const listEl = document.getElementById('notices-list');
+                const val = snap.val() || {};
+                const entries = Object.entries(val);
+                if (!entries.length) {
+                    listEl.innerHTML = `<p class="text-slate-400 text-sm">এখনো কোনো নোটিশ যুক্ত করা হয়নি।</p>`;
+                    return;
+                }
+                listEl.innerHTML = entries.map(([key, item]) => `
+                    <div class="bg-slate-900 p-4 rounded-2xl border border-sky-400/40 flex items-start justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-extrabold bg-sky-500/20 text-sky-300 px-2.5 py-0.5 rounded-full">${item.tag}</span>
+                            <h4 class="font-bold text-white text-lg mt-1">${item.title}</h4>
+                            <p class="text-sm text-slate-300 mt-1">${item.body}</p>
+                        </div>
+                        <button onclick="deleteItem('customNotices', '${key}')" class="px-3 py-1.5 bg-red-500/20 hover:bg-red-500/40 text-red-300 border border-red-400/40 rounded-xl text-xs font-bold shrink-0">
+                            🗑️ মুছুন
+                        </button>
+                    </div>
+                `).join('');
+            });
+
+            db.ref('customPhotos').on('value', snap => {
+                const listEl = document.getElementById('photos-list');
+                const val = snap.val() || {};
+                const entries = Object.entries(val);
+                if (!entries.length) {
+                    listEl.innerHTML = `<p class="text-slate-400 text-sm col-span-full">এখনো কোনো ছবি যুক্ত করা হয়নি।</p>`;
+                    return;
+                }
+                listEl.innerHTML = entries.map(([key, item]) => `
+                    <div class="bg-slate-900 p-3 rounded-2xl border border-pink-400/40 flex flex-col justify-between gap-2">
+                        <img src="${item.url}" alt="${item.caption}" class="w-full h-40 object-cover rounded-xl">
+                        <p class="text-sm font-bold text-pink-200">${item.caption || 'ছবি'}</p>
+                        <button onclick="deleteItem('customPhotos', '${key}')" class="py-1.5 bg-red-500/20 hover:bg-red-500/40 text-red-300 border border-red-400/40 rounded-xl text-xs font-bold">
+                            🗑️ মুছে ফেলুন
+                        </button>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function savePopupSettings() {
+            if (!db) return alert("আগে Firebase Config বসাও!");
+            db.ref('siteSettings').set({
+                popupEnabled: document.getElementById('popup-enabled').checked,
+                popupTitle: document.getElementById('edit-popup-title').value,
+                popupMsg: document.getElementById('edit-popup-msg').value,
+                adLink: document.getElementById('edit-ad-link').value.trim(),
+                tickerText: document.getElementById('edit-ticker').value,
+                updatedAt: Date.now()
+            }).then(() => showToast("✅ ওয়েলকাম ও পপআপ সেটিংস লাইভ হয়েছে!"));
+        }
+
+        function addCustomAd() {
+            if (!db) return alert("আগে Firebase Config বসাও!");
+            const title = document.getElementById('new-ad-title').value.trim();
+            const img = document.getElementById('new-ad-img').value.trim();
+            const url = document.getElementById('new-ad-url').value.trim();
+            if (!title || !url) return alert("অ্যাডের শিরোনাম এবং লিংক অবশ্যই দিন।");
+
+            db.ref('customAds').push({ title, img, url, createdAt: Date.now() }).then(() => {
+                document.getElementById('new-ad-title').value = "";
+                document.getElementById('new-ad-img').value = "";
+                document.getElementById('new-ad-url').value = "";
+                showToast("✅ নতুন অ্যাড যুক্ত হয়েছে!");
+            });
+        }
+
+        function addCustomNotice() {
+            if (!db) return alert("আগে Firebase Config বসাও!");
+            const title = document.getElementById('new-notice-title').value.trim();
+            const tag = document.getElementById('new-notice-tag').value;
+            const body = document.getElementById('new-notice-body').value.trim();
+            if (!title || !body) return alert("নোটিশের শিরোনাম ও বিবরণ লিখুন।");
+
+            db.ref('customNotices').push({ title, tag, body, createdAt: Date.now() }).then(() => {
+                document.getElementById('new-notice-title').value = "";
+                document.getElementById('new-notice-body').value = "";
+                showToast("✅ নতুন নোটিশ প্রকাশিত হয়েছে!");
+            });
+        }
+
+        function addCustomPhoto() {
+            if (!db) return alert("আগে Firebase Config বসাও!");
+            const url = document.getElementById('new-photo-url').value.trim();
+            const caption = document.getElementById('new-photo-caption').value.trim();
+            if (!url) return alert("ছবির লিংক দিন।");
+
+            db.ref('customPhotos').push({ url, caption, createdAt: Date.now() }).then(() => {
+                document.getElementById('new-photo-url').value = "";
+                document.getElementById('new-photo-caption').value = "";
+                showToast("✅ ছবি ওয়েবসাইটে যুক্ত হয়েছে!");
+            });
+        }
+
+        function deleteItem(path, key) {
+            if (!db) return;
+            db.ref(`${path}/${key}`).remove().then(() => showToast("🗑️ মুছে ফেলা হয়েছে!"));
+        }
+    </script>
+</body>
+</html>
