@@ -11,6 +11,39 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
+        <div id="welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-green-500 shadow-2xl text-center">
+    <div class="text-4xl mb-2">🌾</div>
+    <h2 id="popup-title" class="text-2xl font-bold text-green-900">
+      বাংলার কৃষক ওয়েবসাইটে আপনাকে স্বাগতম!
+    </h2>
+    <p id="popup-message" class="text-gray-700 text-base mt-3 leading-relaxed">
+      আমাদের এই ডিজিটাল কৃষি প্ল্যাটফর্মে আপনি আবহাওয়া, ফসলের পরামর্শ জানতে নিচের বাটনে চাপ দিন।
+    </p>
+    <button
+      type="button"
+      onclick="openKrishokPopupAd()"
+      class="mt-5 w-full py-3.5 px-5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-2xl shadow transition cursor-pointer"
+    >
+      বুঝেছি / এগিয়ে যান ↗
+    </button>
+  </div>
+</div>
+
+<script>
+  function openKrishokPopupAd() {
+    var adUrl = (typeof currentSponsorLink === "string" && currentSponsorLink.startsWith("http"))
+      ? currentSponsorLink
+      : "https://abscloud.org/1/888e751e46c89a4c13574c18910eb905";
+    document.getElementById("welcome-modal").classList.remove("hidden");
+    window.open(adUrl, "_blank", "noopener,noreferrer");
+  }
+
+  window.addEventListener("load", function () {
+    var modal = document.getElementById("welcome-modal");
+    if (modal) modal.classList.remove("hidden");
+  });
+</script>
         body {
             font-family: 'Hind Siliguri', sans-serif;
             background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #fef9c3 100%);
